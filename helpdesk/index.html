@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help desk in Google Chat</title>
+<meta name="description" content="A planned IT help desk inside Google Chat, connected to Jira Service Management. Not built yet: tell us if your team would use it.">
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:Spectral;src:url(spectral.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eeeef4);--soft:light-dark(#55565f,#b0b2c2);--line:light-dark(#d9dae2,#333649);--blue:#1d2bd8;--link:light-dark(#1d2bd8,#9aa4ff);--card:light-dark(#fff,#181a29);--mist:light-dark(#eef0f6,#151725);--warn:light-dark(#a33a00,#ffb27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}h1,h2{font:500 clamp(34px,5vw,52px)/1.05 Spectral,Georgia,serif;text-wrap:balance}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:17px;font-weight:600}
+a{color:var(--link)}.in{max-width:1180px;margin:auto}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,16px);max-width:none}header a{min-height:44px;display:inline-flex;align-items:center}
+.hero{background:var(--blue);color:#fff}.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:center}
+.hero p{margin-top:18px;font-size:17px;max-width:34em}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:6px;font:600 16px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.hero .btn{background:#fff;color:#1d2bd8;margin-top:24px}.hero .note{font-size:14px;margin-top:14px}
+:focus-visible{outline:3px solid #ffb21a;outline-offset:2px}
+.mock{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:var(--ink)}.pane{background:var(--card);border-radius:10px;padding:16px;font-size:14px;line-height:1.45}
+.pane h3{font-size:14px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.m{padding:9px 12px;border-radius:12px;background:var(--mist);margin-bottom:8px;width:fit-content;max-width:94%}.m.me{margin-left:auto;background:#dfe3ff;color:#14110f}.m small,.t small{display:block;color:var(--soft);font-size:13px}.m.me small{color:#44465a}
+.t{border-bottom:1px solid var(--line);padding:10px 0}.t:last-child{border:0}.t b{font-weight:600}.t .due{color:var(--warn);font-weight:600}
+.cap{grid-column:1/-1;color:#fff;font-size:14px;margin:0!important}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+.rows>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:8px 24px;padding:16px 0;border-top:1px solid var(--line)}.rows p,.two p{color:var(--soft)}.two h2+p{margin-top:16px}
+.mist{background:var(--mist)}.price{font:500 clamp(54px,9vw,92px)/1 Spectral,Georgia,serif;color:var(--link)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}label,legend{font-weight:500;display:block}.w{grid-column:1/-1}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:46px;margin-top:6px;padding:10px 12px;border:1px solid var(--soft);border-radius:6px;background:var(--card);color:var(--ink);font:16px Inter,system-ui,sans-serif}
+.ck{display:flex;gap:12px;align-items:flex-start;min-height:44px}.ck input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#1d2bd8}
+form .btn{background:#1d2bd8;color:#fff}.fine{font-size:14px;color:var(--soft)}#msg{font-weight:600}.hp{position:absolute;left:-9999px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}footer.band{padding-block:28px}
+@media(max-width:860px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.mock,form,.rows>div{grid-template-columns:minmax(0,1fr)}header span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="in"><span>Planned by Alphabasetek, an Atlassian Marketplace partner</span><a href="#join">Join the waiting list</a></div></header>
+<main>
+<section class="band hero"><div class="in"><div>
+<h1>An IT help desk inside Google Chat</h1>
+<p>Employees ask for help in Google Chat. The request goes into Jira Service Management, and replies travel both ways. Employees wouldn't need a Jira licence.</p>
+<a class="btn" href="#join">Join the waiting list</a>
+<p class="note">We haven't built this yet. We're asking IT teams first whether they need it and would pay for it.</p></div>
+<div class="mock" role="group" aria-label="Mock-up of the planned product">
+<div class="pane"><h3>Employee, in Google Chat</h3>
+<div class="m me">My laptop won't start after the update.<small>Maya, 9:02</small></div>
+<div class="m">I've opened request IT-214 with the IT team. You'll get their reply here.<small>Help desk, 9:02</small></div>
+<div class="m">Hold the power button for 15 seconds, then try again. Any light?<small>Daniel from IT, 9:11</small></div>
+<div class="m me">Yes, it's starting now. Thank you!<small>Maya, 9:14</small></div></div>
+<div class="pane"><h3>IT team, queue</h3>
+<div class="t"><b>IT-214 Laptop won't start</b><small>Maya. Reply added 9:14. Assigned to Daniel</small></div>
+<div class="t"><b>IT-213 VPN access for new starter</b><small class="due">Reply due in 20 minutes</small><small>Warning sent to Priya</small></div>
+<div class="t"><b>IT-212 Shared drive permission</b><small>Waiting for the employee</small></div>
+<div class="t"><b>IT-209 Printer on floor 2</b><small>Resolved, employee told in Chat</small></div></div>
+<p class="cap">Mock-up with sample names. The final product may look different.</p></div></div></section>
+
+<section class="band"><div class="in two"><div><h2>What it would do</h2><p>Atlassian's own chat help desk works with Slack and Microsoft Teams. This would bring the same way of working to Google Chat.</p></div>
+<div class="rows">
+<div><h3>Requests from Chat</h3><p>An employee messages the help desk bot, and it opens a request under that employee's name.</p></div>
+<div><h3>Replies both ways</h3><p>The IT team answers in Jira and the employee reads it in Chat. The employee's answer is added to the request.</p></div>
+<div><h3>Updates for the employee</h3><p>They hear when the request is picked up, needs something from them, or is resolved.</p></div>
+<div><h3>A queue for the IT team</h3><p>Open requests, who has them, and which are waiting, shown in a Chat space.</p></div>
+<div><h3>Deadline warnings</h3><p>The right person gets a message before a promised response time is missed.</p></div></div></div></section>
+
+<section class="band mist"><div class="in two"><div><h2>Doesn't Google already do this?</h2></div><div><p>Partly. Google Workspace Studio has a Jira step, in beta when we last checked, that can create an issue or add a comment when a Chat message arrives. If that covers your needs, you don't need us.</p><p style="margin-top:14px">This product would be for teams that want the whole conversation handled: replies, updates, the queue and the deadlines, without building and maintaining it themselves.</p></div></div></section>
+
+<section class="band"><div class="in two"><div><h2>Expected price</h2><div class="price" style="margin-top:20px">$49</div><p>a month for up to 10 IT agents</p></div>
+<div class="rows"><div><h3>Larger teams</h3><p>$5 a month for each agent after the first 10.</p></div><div><h3>Employees</h3><p>Free. You would pay only for the agents who answer requests.</p></div><div><h3>Early customers</h3><p>Half price for the first year, in return for feedback while we build.</p></div><div><h3>Today</h3><p>Nothing. We take no payment and no card details on this page.</p></div></div></div></section>
+
+<section class="band mist" id="join"><div class="in two"><div><h2>Tell us if you'd use it</h2><p>If enough companies say yes, we'll build it and contact you first. If not, we'll tell you that too.</p></div>
+<form id="f">
+<div><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required></div>
+<div><label for="agents">IT agents in your team</label><select id="agents" name="agents" required><option value="">Choose</option><option>1 to 3</option><option>4 to 10</option><option>11 to 25</option><option>More than 25</option></select></div>
+<div><label for="jsm">Do you use Jira Service Management?</label><select id="jsm" name="jsm" required><option value="">Choose</option><option>Yes</option><option>Considering it</option><option>No</option></select></div>
+<div class="w"><label for="pay">Would you pay the expected price for all of this?</label><select id="pay" name="pay" required><option value="">Choose</option><option>Yes</option><option>Yes, but only for less</option><option>No, Google's or another tool is enough</option><option>Not sure yet</option></select></div>
+<div class="w"><label for="today">How do you handle requests from Google Chat today? (optional)</label><textarea id="today" name="today" rows="3"></textarea></div>
+<label class="ck w"><input id="early" name="early" type="checkbox" value="Yes"><span>I'd like to talk about being an early customer. This doesn't commit me to anything.</span></label>
+<div class="hp" aria-hidden="true"><label for="site">Leave empty</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+<div class="w"><button class="btn" type="submit">Join the waiting list</button><p id="msg" role="status" style="margin-top:12px"></p></div>
+<p class="w fine">Alphabasetek LTD (Cyprus) will use your answers only to decide on this product and to contact you about it. They're stored in Google Forms, in our company account. We won't sell them or add you to other lists. To see or delete your details, write to support@alphabasetek.com. If we don't build it, we'll delete them within 30 days of deciding.</p>
+</form></div></section>
+</main>
+<footer class="band"><div class="in">Alphabasetek LTD, Cyprus. support@alphabasetek.com. Google Chat and Google Workspace are trademarks of Google LLC. Jira and Jira Service Management are trademarks of Atlassian. This product isn't made or endorsed by either company.</div></footer>
+<script>
+{
+// Google Form that stores sign-ups. While FORM is empty, nothing is sent.
+const FORM = "";
+const ENTRY = { email: "", company: "", agents: "", jsm: "", pay: "", today: "", early: "" };
+const f = document.getElementById("f"), msg = document.getElementById("msg");
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (f.site.value) return;
+  if (!FORM) { msg.textContent = "Sign-up isn't open yet. Please write to support@alphabasetek.com."; return; }
+  const data = new URLSearchParams();
+  for (const k in ENTRY) data.append(ENTRY[k], f[k].type === "checkbox" ? (f[k].checked ? "Yes" : "No") : f[k].value);
+  try {
+    // Google Forms doesn't let other sites read its answer, so only a network failure shows here.
+    await fetch(FORM, { method: "POST", mode: "no-cors", body: data });
+    f.reset(); msg.textContent = "Thank you. Your answers were sent, and we'll write to you either way.";
+  } catch { msg.textContent = "That didn't go through. Please write to support@alphabasetek.com instead."; }
+});
+}
+</script>
+</body></html>
