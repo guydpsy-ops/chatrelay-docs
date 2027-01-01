@@ -84,14 +84,13 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}footer.
 <footer class="band"><div class="in">Alphabasetek LTD, Cyprus. support@alphabasetek.com. Google Chat and Google Workspace are trademarks of Google LLC. Jira and Jira Service Management are trademarks of Atlassian. This product isn't made or endorsed by either company.</div></footer>
 <script>
 {
-// Google Form that stores sign-ups. While FORM is empty, nothing is sent.
-const FORM = "";
-const ENTRY = { email: "", company: "", agents: "", jsm: "", pay: "", today: "", early: "" };
+// Google Form that stores sign-ups. Each ENTRY id is one question in that form.
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLScEZLgX1ZJv2ZI3yVKdl1PcVmLZ4DoMZOhuzMDD7Mgk2CbHkw/formResponse";
+const ENTRY = { email: "entry.300172798", company: "entry.781710431", agents: "entry.1726508965", jsm: "entry.1074927399", pay: "entry.750419886", today: "entry.795242100", early: "entry.1675727748" };
 const f = document.getElementById("f"), msg = document.getElementById("msg");
 f.addEventListener("submit", async e => {
   e.preventDefault();
   if (f.site.value) return;
-  if (!FORM) { msg.textContent = "Sign-up isn't open yet. Please write to support@alphabasetek.com."; return; }
   const data = new URLSearchParams();
   for (const k in ENTRY) data.append(ENTRY[k], f[k].type === "checkbox" ? (f[k].checked ? "Yes" : "No") : f[k].value);
   try {
